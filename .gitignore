@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Concept visivi forniti da Francesco: solo riferimento locale, mai nella repo.
+assets/concepts/
