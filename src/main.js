@@ -12,6 +12,13 @@ const OWNER = 'sciascillo';
 const MUSIC_REPO = 'my-music';
 const CATALOG = [
   {
+    id: 'omnibus',
+    name: 'Omnibus',
+    repo: 'Omnibus',
+    description: "Le tre Omni in un'unica app modulare",
+    accent: 'amber',
+  },
+  {
     id: 'omniai',
     name: 'OmniAi',
     repo: 'OmniAi',
