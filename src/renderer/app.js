@@ -6,6 +6,17 @@ const $ = (selector) => document.querySelector(selector);
 
 function appIcon(id, suffix = '') {
   const icons = {
+  omnibus: `<svg viewBox="0 0 120 120" fill="none">
+    <defs><linearGradient id="g-bus${suffix}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+    <path d="M14 44 24 40M106 44 96 40" stroke="url(#g-bus${suffix})" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="16" width="72" height="78" rx="15" fill="rgba(245,158,11,.14)" stroke="url(#g-bus${suffix})" stroke-width="4"/>
+    <path d="M24 58h72" stroke="url(#g-bus${suffix})" stroke-width="3.5"/>
+    <path d="M60 24v34" stroke="url(#g-bus${suffix})" stroke-width="3" opacity=".7"/>
+    <rect x="45" y="19" width="30" height="7" rx="3.5" fill="url(#g-bus${suffix})" opacity=".85"/>
+    <g><circle cx="42" cy="42" r="5.5" fill="#a78bfa"/><circle cx="60" cy="42" r="5.5" fill="#4ade80"/><circle cx="78" cy="42" r="5.5" fill="#38bdf8"/></g>
+    <circle cx="38" cy="78" r="6" fill="#fde68a"/><circle cx="82" cy="78" r="6" fill="#fde68a"/>
+    <rect x="50" y="72" width="20" height="9" rx="4" stroke="url(#g-bus${suffix})" stroke-width="3"/>
+    <path d="M36 94v8M84 94v8" stroke="url(#g-bus${suffix})" stroke-width="6" stroke-linecap="round"/></svg>`,
   omniai: `<svg viewBox="0 0 120 120" fill="none">
     <defs><linearGradient id="g-ai${suffix}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs>
     <g stroke="url(#g-ai${suffix})" stroke-width="3">
@@ -485,7 +496,7 @@ function renderSettings() {
     <div class="setting-row">
       <div class="setting-text">
         <h3>Catalogo app e musica</h3>
-        <p>App: release GitHub di OmniAi, OmniChat e Omnibook. Musica: album della repository sciascillo/my-music, in streaming.</p>
+        <p>App: release GitHub di Omnibus, OmniAi, OmniChat e Omnibook. Musica: album della repository sciascillo/my-music, in streaming.</p>
       </div>
       <button class="btn" id="set-refresh" type="button">Aggiorna catalogo</button>
     </div>
