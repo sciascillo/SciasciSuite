@@ -17,6 +17,7 @@ La suite personale di **sciascillo** per Windows: installa, aggiorna e disinstal
 
 | App | Descrizione | Repository |
 | --- | --- | --- |
+| **Omnibus** | Le tre Omni in un'unica app modulare | [sciascillo/Omnibus](https://github.com/sciascillo/Omnibus) |
 | **OmniAi** | Più account AI in un'unica finestra | [sciascillo/OmniAi](https://github.com/sciascillo/OmniAi) |
 | **OmniChat** | Telegram e WhatsApp multi-account | [sciascillo/OmniChat](https://github.com/sciascillo/OmniChat) |
 | **Omnibook** | Facebook e Messenger multi-account | [sciascillo/Omnibook](https://github.com/sciascillo/Omnibook) |
