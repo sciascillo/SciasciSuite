@@ -1,1 +1,45 @@
-{"author":"sciascillo","build":{"appId":"com.sciascillo.sciascisuite","files":["src/**/*","assets/icon.png","package.json"],"nsis":{"allowToChangeInstallationDirectory":true,"oneClick":false},"productName":"SciasciSuite","publish":{"owner":"sciascillo","provider":"github","releaseType":"release","repo":"SciasciSuite"},"win":{"icon":"assets/icon.png","target":"nsis"}},"dependencies":{"electron-updater":"^6.8.11"},"description":"SciasciSuite — installa, aggiorna e disinstalla con un click le app Windows di sciascillo, sempre all'ultima release GitHub. Con player musicale integrato dalla repo my-music.","devDependencies":{"electron":"^35.0.0","electron-builder":"^25.1.8"},"license":"MIT","main":"src/main.js","name":"sciascisuite","scripts":{"dist:win":"electron-builder --win nsis --publish never","release:win":"electron-builder --win nsis --publish always","start":"electron ."},"version":"0.2.0"}
+{
+  "author": "sciascillo",
+  "build": {
+    "appId": "com.sciascillo.sciascisuite",
+    "files": [
+      "src/**/*",
+      "assets/icon.png",
+      "assets/apps/**",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    },
+    "productName": "SciasciSuite",
+    "publish": {
+      "owner": "sciascillo",
+      "provider": "github",
+      "releaseType": "release",
+      "repo": "SciasciSuite"
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": "nsis"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "description": "SciasciSuite — installa, aggiorna e disinstalla con un click le app Windows di sciascillo, sempre all'ultima release GitHub. Con player musicale integrato dalla repo my-music.",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "sciascisuite",
+  "scripts": {
+    "dist:win": "electron-builder --win nsis --publish never",
+    "release:win": "electron-builder --win nsis --publish always",
+    "start": "electron .",
+    "test": "node --test test/catalog-detect.test.js"
+  },
+  "version": "0.2.1"
+}

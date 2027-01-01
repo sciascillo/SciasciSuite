@@ -17,12 +17,12 @@ La suite personale di **sciascillo** per Windows: installa, aggiorna e disinstal
 
 | App | Descrizione | Repository |
 | --- | --- | --- |
-| **Omnibus** | Le tre Omni in un'unica app modulare | [sciascillo/Omnibus](https://github.com/sciascillo/Omnibus) |
-| **OmniAi** | Più account AI in un'unica finestra | [sciascillo/OmniAi](https://github.com/sciascillo/OmniAi) |
-| **OmniChat** | Telegram e WhatsApp multi-account | [sciascillo/OmniChat](https://github.com/sciascillo/OmniChat) |
-| **Omnibook** | Facebook e Messenger multi-account | [sciascillo/Omnibook](https://github.com/sciascillo/Omnibook) |
+| **Omnibus** | OmniAi, OmniChat e Omnibook in un'unica finestra: un solo installer autoaggiornante, moduli aggiornabili separatamente | [sciascillo/Omnibus](https://github.com/sciascillo/Omnibus) |
+| **OmniAi** | Più account dei servizi AI in un'unica schermata: Muse, Gemini, ChatGPT, Claude e altri gestori, ognuno col suo profilo isolato | [sciascillo/OmniAi](https://github.com/sciascillo/OmniAi) |
+| **OmniChat** | Tutti i tuoi account Telegram e WhatsApp in un'unica app Windows, profili isolati, senza bot | [sciascillo/OmniChat](https://github.com/sciascillo/OmniChat) |
+| **Omnibook** | Tutti i tuoi account Facebook e Messenger in un'unica app Windows, liste indipendenti e profili isolati | [sciascillo/Omnibook](https://github.com/sciascillo/Omnibook) |
 
-Le installazioni vengono rilevate dal registro di disinstallazione di Windows (e dai percorsi standard `%LOCALAPPDATA%\Programs`), quindi SciasciSuite riconosce anche le app installate prima di lei.
+Le card mostrano le icone reali delle app. Le installazioni vengono rilevate dal registro di disinstallazione di Windows (HKCU/HKLM, anche con la versione nel nome registrato) e dai percorsi standard `%LOCALAPPDATA%\Programs` e Program Files, quindi SciasciSuite riconosce anche le app installate prima di lei.
 
 ## Download
 

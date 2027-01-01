@@ -7,39 +7,11 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { appStatus } = require('./version');
+const { CATALOG } = require('./catalog');
+const { parseRegOutput, parseCommandLine, resolveInstalled } = require('./detect');
 
 const OWNER = 'sciascillo';
 const MUSIC_REPO = 'my-music';
-const CATALOG = [
-  {
-    id: 'omnibus',
-    name: 'Omnibus',
-    repo: 'Omnibus',
-    description: "Le tre Omni in un'unica app modulare",
-    accent: 'amber',
-  },
-  {
-    id: 'omniai',
-    name: 'OmniAi',
-    repo: 'OmniAi',
-    description: "Più account AI in un'unica finestra",
-    accent: 'violet',
-  },
-  {
-    id: 'omnichat',
-    name: 'OmniChat',
-    repo: 'OmniChat',
-    description: 'Telegram e WhatsApp multi-account',
-    accent: 'green',
-  },
-  {
-    id: 'omnibook',
-    name: 'Omnibook',
-    repo: 'Omnibook',
-    description: 'Facebook e Messenger multi-account',
-    accent: 'blue',
-  },
-];
 
 let mainWindow = null;
 let busyAppId = null;
@@ -131,22 +103,6 @@ function execFileText(file, args) {
   });
 }
 
-// Analizza l'output di "reg query <chiave> /s" in blocchi chiave/valori.
-function parseRegOutput(text) {
-  const entries = [];
-  let current = null;
-  for (const line of text.split(/\r?\n/)) {
-    if (/^HKEY_/i.test(line.trim())) {
-      current = { key: line.trim(), values: {} };
-      entries.push(current);
-      continue;
-    }
-    const match = line.match(/^\s{2,}(\S.*?)\s{2,}REG_\w+\s{2,}(.*)$/);
-    if (current && match) current.values[match[1].trim()] = match[2].trim();
-  }
-  return entries;
-}
-
 async function readUninstallRegistry() {
   if (process.platform !== 'win32') return [];
   const roots = [
@@ -162,58 +118,14 @@ async function readUninstallRegistry() {
   return all;
 }
 
-function exeCandidates(appDef, regEntry) {
-  const candidates = [];
-  const values = regEntry ? regEntry.values : {};
-  if (values.InstallLocation) {
-    candidates.push(path.join(values.InstallLocation, `${appDef.name}.exe`));
-  }
-  if (values.DisplayIcon) {
-    const iconPath = values.DisplayIcon.replace(/,\d+$/, '').replace(/^"|"$/g, '');
-    if (/\.exe$/i.test(iconPath)) candidates.push(iconPath);
-  }
-  if (values.UninstallString) {
-    const parsed = parseCommandLine(values.UninstallString);
-    if (parsed && parsed.file) {
-      candidates.push(path.join(path.dirname(parsed.file), `${appDef.name}.exe`));
-    }
-  }
-  if (process.env.LOCALAPPDATA) {
-    candidates.push(
-      path.join(process.env.LOCALAPPDATA, 'Programs', appDef.name, `${appDef.name}.exe`)
-    );
-  }
-  if (process.env.ProgramFiles) {
-    candidates.push(path.join(process.env.ProgramFiles, appDef.name, `${appDef.name}.exe`));
-  }
-  return candidates;
-}
-
 async function detectInstalled() {
   const registry = await readUninstallRegistry();
   const result = {};
   for (const appDef of CATALOG) {
-    const entry = registry.find((e) => e.values.DisplayName === appDef.name) || null;
-    const exePath =
+    result[appDef.id] =
       process.platform === 'win32'
-        ? exeCandidates(appDef, entry).find((p) => {
-            try {
-              return fs.existsSync(p);
-            } catch {
-              return false;
-            }
-          }) || null
-        : null;
-    const installed = Boolean(entry || exePath);
-    result[appDef.id] = {
-      installed,
-      version: entry ? entry.values.DisplayVersion || null : null,
-      exePath,
-      installLocation:
-        (entry && entry.values.InstallLocation) ||
-        (exePath ? path.dirname(exePath) : null),
-      uninstallString: entry ? entry.values.UninstallString || null : null,
-    };
+        ? resolveInstalled(appDef, registry, (candidate) => fs.existsSync(candidate))
+        : { installed: false, version: null, exePath: null, installLocation: null, uninstallString: null };
   }
   return result;
 }
@@ -226,19 +138,6 @@ async function isAppRunning(appDef) {
     '/NH',
   ]);
   return out.toLowerCase().includes(`${appDef.name.toLowerCase()}.exe`);
-}
-
-// Divide una riga di comando Windows in eseguibile + argomenti (quote-aware).
-function parseCommandLine(commandLine) {
-  if (!commandLine) return null;
-  const tokens = [];
-  const regex = /"([^"]*)"|(\S+)/g;
-  let match;
-  while ((match = regex.exec(commandLine)) !== null) {
-    tokens.push(match[1] !== undefined ? match[1] : match[2]);
-  }
-  if (!tokens.length) return null;
-  return { file: tokens[0], args: tokens.slice(1) };
 }
 
 // ---------- stato catalogo ----------
@@ -273,6 +172,7 @@ async function getCatalogState({ forceRefresh = false } = {}) {
       repo: appDef.repo,
       description: appDef.description,
       accent: appDef.accent,
+      icon: appDef.icon,
       githubUrl: `https://github.com/${OWNER}/${appDef.repo}`,
       installed: installed.installed,
       installedVersion: installed.version,
