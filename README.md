@@ -45,3 +45,20 @@ La build ufficiale gira su GitHub Actions (`.github/workflows/build-windows.yml`
 ## Tecnologia
 
 Electron + electron-builder (installer NSIS) + electron-updater. Nessun server: catalogo, release e musica arrivano direttamente dall'API pubblica di GitHub, con cache locale in caso di problemi di rete o limite di richieste.
+
+## Code signing policy
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+SciasciSuite è software open source con licenza [MIT](LICENSE). Gli installer
+Windows delle release ufficiali sono costruiti automaticamente da GitHub
+Actions dal codice di questa repository e firmati tramite SignPath
+Foundation dopo approvazione manuale del manutentore.
+
+- Autore, revisore e approvatore delle release: **sciascillo**
+- Repository e build: https://github.com/sciascillo/SciasciSuite
+- Dettagli e procedura: [`docs/SIGNING.md`](docs/SIGNING.md)
+
+## Licenza
+
+MIT — vedi [`LICENSE`](LICENSE).
