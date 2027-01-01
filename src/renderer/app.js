@@ -4,44 +4,12 @@
 
 const $ = (selector) => document.querySelector(selector);
 
-function appIcon(id, suffix = '') {
-  const icons = {
-  omnibus: `<svg viewBox="0 0 120 120" fill="none">
-    <defs><linearGradient id="g-bus${suffix}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
-    <path d="M14 44 24 40M106 44 96 40" stroke="url(#g-bus${suffix})" stroke-width="4" stroke-linecap="round"/>
-    <rect x="24" y="16" width="72" height="78" rx="15" fill="rgba(245,158,11,.14)" stroke="url(#g-bus${suffix})" stroke-width="4"/>
-    <path d="M24 58h72" stroke="url(#g-bus${suffix})" stroke-width="3.5"/>
-    <path d="M60 24v34" stroke="url(#g-bus${suffix})" stroke-width="3" opacity=".7"/>
-    <rect x="45" y="19" width="30" height="7" rx="3.5" fill="url(#g-bus${suffix})" opacity=".85"/>
-    <g><circle cx="42" cy="42" r="5.5" fill="#a78bfa"/><circle cx="60" cy="42" r="5.5" fill="#4ade80"/><circle cx="78" cy="42" r="5.5" fill="#38bdf8"/></g>
-    <circle cx="38" cy="78" r="6" fill="#fde68a"/><circle cx="82" cy="78" r="6" fill="#fde68a"/>
-    <rect x="50" y="72" width="20" height="9" rx="4" stroke="url(#g-bus${suffix})" stroke-width="3"/>
-    <path d="M36 94v8M84 94v8" stroke="url(#g-bus${suffix})" stroke-width="6" stroke-linecap="round"/></svg>`,
-  omniai: `<svg viewBox="0 0 120 120" fill="none">
-    <defs><linearGradient id="g-ai${suffix}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs>
-    <g stroke="url(#g-ai${suffix})" stroke-width="3">
-      <path d="M60 14 100 38v44L60 106 20 82V38Z" opacity=".55"/>
-      <path d="M60 14v46M20 38l40 22 40-22M20 82l40-22 40 22M60 106V60"/>
-    </g>
-    <g fill="url(#g-ai${suffix})">
-      <circle cx="60" cy="14" r="7"/><circle cx="100" cy="38" r="7"/><circle cx="100" cy="82" r="7"/>
-      <circle cx="60" cy="106" r="7"/><circle cx="20" cy="82" r="7"/><circle cx="20" cy="38" r="7"/>
-      <circle cx="60" cy="60" r="8"/>
-    </g></svg>`,
-  omnichat: `<svg viewBox="0 0 120 120" fill="none">
-    <defs><linearGradient id="g-chat${suffix}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
-    <path d="M18 22h58a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H44L24 92V32a10 10 0 0 1-6-10Z" fill="rgba(34,197,94,.18)" stroke="url(#g-chat${suffix})" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M102 48v36a10 10 0 0 1-10 10H66l-14 14V72" fill="rgba(59,130,246,.16)" stroke="url(#g-chat${suffix})" stroke-width="4" stroke-linejoin="round"/>
-    <g fill="#4ade80"><circle cx="36" cy="47" r="5"/><circle cx="52" cy="47" r="5"/><circle cx="68" cy="47" r="5"/></g></svg>`,
-  omnibook: `<svg viewBox="0 0 120 120" fill="none">
-    <defs><linearGradient id="g-book${suffix}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
-    <path d="M60 30C48 20 32 17 16 20v66c16-3 32 0 44 10 12-10 28-13 44-10V20c-16-3-32 0-44 10Z" fill="rgba(59,130,246,.15)" stroke="url(#g-book${suffix})" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M60 30v66" stroke="url(#g-book${suffix})" stroke-width="4"/>
-    <path d="M28 36c8-1 16 0 22 4M28 50c8-1 16 0 22 4M28 64c8-1 16 0 22 4" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"/>
-    <g stroke="#7dd3fc" stroke-width="3"><path d="M76 44l14 8-14 10M90 52H74"/></g>
-    <g fill="#38bdf8"><circle cx="74" cy="42" r="5"/><circle cx="92" cy="52" r="5"/><circle cx="74" cy="64" r="5"/></g></svg>`,
-  };
-  return icons[id] || '';
+// Icona reale dell'app (assets/apps/<id>.png, copia dell'icona pubblicata
+// nella sua repository). Fallback con iniziale solo se l'immagine manca.
+function appIcon(app) {
+  const src = app && app.icon ? `../../${app.icon}` : '';
+  const initial = escapeHtml((app && app.name ? app.name : '?').charAt(0));
+  return `<span class="app-icon"><img src="${escapeHtml(src)}" alt="Icona ${escapeHtml(app ? app.name : '')}" onerror="this.remove()" /><span class="app-icon-fallback" aria-hidden="true">${initial}</span></span>`;
 }
 
 const state = {
@@ -218,7 +186,7 @@ function renderCards() {
   }
   container.innerHTML = state.catalog.apps.map((app) => `
     <article class="card accent-${app.accent}" data-card="${app.id}" tabindex="0" role="button" aria-label="Dettaglio ${escapeHtml(app.name)}">
-      <div class="card-art">${appIcon(app.id, '-card')}</div>
+      <div class="card-art">${appIcon(app)}</div>
       <div class="card-body">
         <h2>${escapeHtml(app.name)}</h2>
         <p class="card-desc">${escapeHtml(app.description)}</p>
@@ -251,7 +219,7 @@ function renderUpdates() {
         : (app.latest ? `Non installata · ultima versione v${escapeHtml(app.latest.version)} pronta da installare.` : 'Non installata.');
     return `<div class="row">
       <div class="row-main">
-        <div class="row-icon accent-${app.accent}">${appIcon(app.id, '-row')}</div>
+        <div class="row-icon accent-${app.accent}">${appIcon(app)}</div>
         <div class="row-text">
           <h3>${escapeHtml(app.name)}</h3>
           <p>${note}</p>
@@ -308,7 +276,7 @@ function renderDetail() {
   container.innerHTML = `
     <button class="btn btn-ghost btn-small back-btn" id="detail-back" type="button">← Torna alle app</button>
     <div class="detail-head">
-      <div class="detail-icon accent-${app.accent}">${appIcon(app.id, '-detail')}</div>
+      <div class="detail-icon accent-${app.accent}">${appIcon(app)}</div>
       <div style="flex:1; min-width:0">
         <h1>${escapeHtml(app.name)}</h1>
         <div>${statusBadge(app)}</div>
